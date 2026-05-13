@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlliumGuard - Industrial CPS Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="brand">
+            <div class="brand-icon">AG</div>
+            <div class="brand-text">
+                <h1>Allium<span>Guard</span></h1>
+                <p>Industrial Storage Intelligence</p>
+            </div>
+        </div>
+        <div class="connection-status">
+            <div id="statusDot" class="pulse-dot offline"></div>
+            <span id="statusText">Disconnected</span>
+            <button id="connectBtn" class="cyber-btn">Connect Device</button>
+        </div>
+    </nav>
+
+    <div class="main-layout">
+        <!-- Sidebar / Alerts -->
+        <aside class="sidebar panel fade-in delay-1">
+            <div class="ai-overview">
+                <h2>AI Engine Status</h2>
+                <div class="risk-gauge-container">
+                    <svg viewBox="0 0 100 100" class="gauge">
+                        <circle class="gauge-bg" cx="50" cy="50" r="45"></circle>
+                        <circle id="riskCircle" class="gauge-fill safe" cx="50" cy="50" r="45" stroke-dasharray="0, 283"></circle>
+                    </svg>
+                    <div class="gauge-center">
+                        <span id="riskScore" class="risk-val">0%</span>
+                        <span class="risk-label">RISK</span>
+                    </div>
+                </div>
+                
+                <div class="ai-metrics">
+                    <div class="metric-row">
+                        <span class="m-label">Target Crop:</span>
+                        <span id="cropName" class="m-val highlight-blue">--</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="m-label">Active Prediction:</span>
+                        <span id="aiEvent" class="m-val">Awaiting Data</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="m-label">Spoilage ETA:</span>
+                        <span id="etaDays" class="m-val highlight-warn">-- days</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relay-card">
+                <h3>Hardware Control</h3>
+                <div class="relay-status">
+                    <div id="fanIcon" class="fan-icon">♨️</div>
+                    <div class="relay-info">
+                        <span class="r-label">Ventilation Fan</span>
+                        <span id="fanStatus" class="r-val">OFF</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <section class="dashboard-core">
+            
+            <!-- Alert Banner -->
+            <div id="alertBanner" class="alert-banner hidden fade-in">
+                <div class="alert-icon-large">⚠️</div>
+                <div class="alert-text">
+                    <h2 id="alertTitle">SYSTEM ALERT</h2>
+                    <p id="alertMessage">Analyzing environment...</p>
+                </div>
+            </div>
+
+            <!-- Telemetry Cards -->
+            <div class="telemetry-cards fade-in delay-2">
+                <div class="t-card temp-card">
+                    <div class="t-header">
+                        <span class="t-icon">🌡️</span>
+                        <span class="t-title">Temperature</span>
+                    </div>
+                    <div class="t-value-container">
+                        <span id="tempVal" class="t-value">--.-</span>
+                        <span class="t-unit">°C</span>
+                    </div>
+                    <div class="t-chart-mini">
+                        <canvas id="tempChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="t-card hum-card">
+                    <div class="t-header">
+                        <span class="t-icon">💧</span>
+                        <span class="t-title">Humidity</span>
+                    </div>
+                    <div class="t-value-container">
+                        <span id="humVal" class="t-value">--</span>
+                        <span class="t-unit">%</span>
+                    </div>
+                    <div class="t-chart-mini">
+                        <canvas id="humChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pathogen Intelligence Profile -->
+            <div class="pathogen-card panel fade-in delay-2">
+                <div class="p-header">
+                    <span class="p-icon">🦠</span>
+                    <h3>Pathogen Intelligence Analysis</h3>
+                </div>
+                <div class="p-content">
+                    <p id="pathogenDesc" class="p-desc">Awaiting live telemetry to generate environmental risk profile...</p>
+                </div>
+            </div>
+
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
